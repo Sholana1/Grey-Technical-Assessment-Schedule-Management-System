@@ -1,0 +1,57 @@
+
+# 17. .gitignore and go.sum placeholder
+# Binaries
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Docker volumes
+postgres_data/
+redis_data/
+kafka_data/
+
+# Generated protobuf (keep proto files, ignore generated go if needed)
+# Uncomment if you want to ignore generated files
+# api/proto/*.pb.go
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+

@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package appointment;
+
+option go_package = "appointment-service/api/proto;appointmentpb";
+
+import "google/protobuf/timestamp.proto";
+
+service AppointmentService {
+  rpc CreateAppointment(CreateAppointmentRequest) returns (CreateAppointmentResponse);
+  rpc GetAppointment(GetAppointmentRequest) returns (GetAppointmentResponse);
+  rpc ListAppointments(ListAppointmentsRequest) returns (ListAppointmentsResponse);
+  rpc DeleteAppointment(DeleteAppointmentRequest) returns (DeleteAppointmentResponse);
+  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);
+}
+
+message Appointment {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  string location = 7;
+  int32 priority = 8; // 1-10, higher is more important
+  bool is_recurring = 9;
+  string recurrence_rule = 10; // iCal RRULE format
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message CreateAppointmentRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+  google.protobuf.Timestamp start_time = 4;
+  google.protobuf.Timestamp end_time = 5;
+  string location = 6;
+  int32 priority = 7;
+  bool is_recurring = 8;
+  string recurrence_rule = 9;
+}
+
+message CreateAppointmentResponse {
+  Appointment appointment = 1;
+  bool conflict_detected = 2;
+  string conflict_message = 3;
+}
+
+message GetAppointmentRequest {
+  string id = 1;
+}
+
+message GetAppointmentResponse {
+  Appointment appointment = 1;
+}
+
+message ListAppointmentsRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_from = 2;
+  google.protobuf.Timestamp end_until = 3;
+}
+
+message ListAppointmentsResponse {
+  repeated Appointment appointments = 1;
+}
+
+message DeleteAppointmentRequest {
+  string id = 1;
+  bool delete_series = 2; // For recurring appointments
+}
+
+message DeleteAppointmentResponse {
+  bool success = 1;
+}
+
+message CheckAvailabilityRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_time = 2;
+  google.protobuf.Timestamp end_time = 3;
+  string exclude_appointment_id = 4; // For updates
+}
+
+message CheckAvailabilityResponse {
+  bool available = 1;
+  repeated Appointment conflicting_appointments = 2;
+}
